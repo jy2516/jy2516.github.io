@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> 저를 소개합니다 </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6b6f76;
+    --line: #e6e6e3;
+    --accent: #2f5bea;
+    --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #141416;
+      --surface: #1c1c1f;
+      --text: #ececee;
+      --muted: #9a9ea6;
+      --line: #2c2c30;
+      --accent: #7c9bff;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141416;
+    --surface: #1c1c1f;
+    --text: #ececee;
+    --muted: #9a9ea6;
+    --line: #2c2c30;
+    --accent: #7c9bff;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  .hero { padding: 72px 0 56px; display: flex; gap: 32px; align-items: center; }
+  .photo {
+    flex: none;
+    width: 132px; height: 132px;
+    border-radius: 50%;
+    background: var(--line);
+    overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo svg { width: 64%; height: 64%; color: var(--muted); }
+  .hero h1 { margin: 0; font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  .hero .role { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
+  .hero .mail { margin: 14px 0 0; font-size: 15px; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section h2 {
+    margin: 0 0 24px;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  p { margin: 0; }
+  .about p { max-width: 65ch; }
+
+  .row { display: grid; grid-template-columns: 140px 1fr; gap: 8px 24px; padding: 0 0 24px; }
+  .row:last-child { padding-bottom: 0; }
+  .row .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .row h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+  .row .sub { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  .row .desc { margin: 8px 0 0; font-size: 15px; max-width: 60ch; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .tags li {
+    font-size: 12.5px; line-height: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .link { display: inline-block; margin-top: 10px; font-size: 14px; }
+
+  .contact p { font-size: 18px; }
+  .contact .note { margin-top: 6px; color: var(--muted); font-size: 15px; }
+
+  footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 560px) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 48px; }
+    .hero h1 { font-size: 29px; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .row .when { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="photo">
+      <!-- 사진삽입 아래 svg 전체를 지우고 <img src="photo.jpg" alt="누구의 사진"> 으로 바꾸세요 -->
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-label="프로필 사진 자리">
+        <circle cx="12" cy="8.5" r="4"/>
+        <path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z"/>
+      </svg>
+    </div>
+    <div>
+      <h1>이정연</h1>
+      <p class="role">서울여자대학교 재학</p>
+      <p class="mail"><a href="mailto:hello@example.com">swu22138@gmail.com</a></p>
+    </div>
+  </header>
+
+  <!-- ===== 소개 ===== -->
+  <section id="about" class="about">
+    <h2>소개</h2>
+    <p>안녕하세요. <br> 졸업을 앞두고 있지만 여전히 노는게 가장 좋아요. </p>
+  </section>
+
+  <section id="education">
+    <h2>학력</h2>
+
+    <div class="row">
+      <div class="when">2022.03 – 재학 중</div>
+      <div>
+        <h3>서울여자대학교</h3>
+        <p class="sub">정보보호학과 / 경제학과</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2019.03 – 2022.02</div>
+      <div>
+        <h3>현대고등학교</h3>
+        <p class="sub"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>프로젝트</h2>
+
+    <div class="row">
+      <div class="when">2026.03 – 현재</div>
+      <div>
+        <h3>터주 : 청소년을 위한 LLM 가드레일 시스템</h3>
+        <p class="sub">PBL 프로젝트 · 3인 </p>
+        <p class="desc">청소년 대상 LLM의 프롬프트 인젝션 취약성 분석 및 유해 출력 완화를 위한 가드레일 시스템 설계</p>
+        <ul class="tags"><li>LLM</li><li>AI Safety</li><li>Korean NLP</li></ul>
+        <a class="link" href="https://pbl.swu.ac.kr/project/63">프로젝트 보기 →</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2026.11 – 2026.12</div>
+      <div>
+        <h3>수협은행 HOUSE VIEW</h3>
+        <p class="sub">보고서 및 기사 작성</p>
+        <p class="desc">경기 침체 확률 모델(Macrotracker)을 이용한 미국 경제 분석</p>
+        <ul class="tags"><li>Python</li><li>Orange3</li></ul>
+       <!-- <a class="link" href="#">기사 보기 →</a> -->
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 JungYeon LEE</div>
+</footer>
+
+</body>
+</html>
