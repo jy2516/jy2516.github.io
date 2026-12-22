@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title> ---^v^--- </title>
+<title>JungYeon LEE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -66,15 +66,25 @@
   .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
   .photo svg { width: 64%; height: 64%; color: var(--muted); }
   .hero h1 { margin: 0; font-size: 34px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-  .hero .role { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
+  .hero .en-name { margin: 2px 0 0; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0.01em; }
+  .hero .role { margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.45; }
+  .en-sub { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 1px; }
   .hero .mail { margin: 14px 0 0; font-size: 15px; }
+  .hero .phone { margin: 2px 0 0; font-size: 15px; }
 
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   section h2 {
     margin: 0 0 24px;
     font-size: 13px; font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: var(--muted);
+  }
+  section h2 .en-tag {
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
   }
   p { margin: 0; }
   .about p { max-width: 65ch; }
@@ -97,11 +107,55 @@
   }
   .link { display: inline-block; margin-top: 10px; font-size: 14px; }
 
-  .contact p { font-size: 18px; }
-  .contact .note { margin-top: 6px; color: var(--muted); font-size: 15px; }
-
   footer { padding: 32px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 
+  /* PC 화면: 왼쪽 기본 정보 + 오른쪽 활동 내용 2단 배치 */
+  @media (min-width: 860px) {
+    .wrap {
+      max-width: 1080px;
+      padding: 0 32px;
+    }
+    main.wrap {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 72px;
+      align-items: start;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 48px;
+    }
+    .hero {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 0 0 32px;
+    }
+    .sidebar section {
+      padding: 28px 0;
+    }
+    .sidebar .row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-bottom: 18px;
+    }
+    .sidebar .row .when {
+      padding-top: 0;
+      font-size: 13px;
+    }
+    .content {
+      border-left: 1px solid var(--line);
+      padding-left: 48px;
+    }
+    .content section {
+      border-top: none;
+      padding: 0;
+    }
+  }
+
+  /* 모바일 화면 */
   @media (max-width: 560px) {
     .hero { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 48px; }
     .hero h1 { font-size: 29px; }
@@ -114,129 +168,139 @@
 
 <main class="wrap">
 
-  <header class="hero">
-    <div class="photo">
-      <img src="photo3.jpg" alt="사진">
-    </div>
-    <div>
-      <h1>이정연</h1>
-      <p class="role">서울여자대학교 졸업예정</p>
-      <p class="mail"><a href="mailto:hello@example.com">swu22138@gmail.com</a></p>
-      <p class="phone"><a href="tel:010-5536-4906">010-5536-4906</a></p>
-    </div>
-  </header>
-
-  <!-- ===== 소개 ===== -->
-  <section id="about" class="about">
-    <h2>소개</h2>
-    <p> - 정보보호 경제 복수전공 <br> - 정보처리기사, TOEIC, TOEFL 점수 보유 <br> - 취미 : 야구 / 아이돌 / 게임 </p>
-  </section>
-
-  <section id="education">
-    <h2>학력</h2>
-
-    <div class="row">
-      <div class="when">2022.03 – 재학 중</div>
-      <div>
-        <h3>서울여자대학교</h3>
-        <p class="sub">정보보호학과 / 경제학과</p>
+  <!-- 왼쪽: 기본 개인정보 -->
+  <div class="sidebar">
+    <header class="hero">
+      <div class="photo">
+        <img src="photo3.jpg" alt="사진">
       </div>
-    </div>
-
-    <div class="row">
-      <div class="when">2019.03 – 2022.02</div>
       <div>
-        <h3>현대고등학교</h3>
-        <p class="sub"></p>
+        <h1>이정연</h1>
+        <p class="en-name">JungYeon LEE</p>
+        <p class="role">
+          서울여자대학교 졸업예정
+          <span class="en-sub">Seoul Women's University</span>
+        </p>
+        <p class="mail"><a href="mailto:swu22138@gmail.com">swu22138@gmail.com</a></p>
+        <p class="phone"><a href="tel:010-5536-4906">010-5536-4906</a></p>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section id="projects">
-    <h2>활동</h2>
+    <!-- ===== 소개 ===== -->
+    <section id="about" class="about">
+      <h2>소개 <span class="en-tag">About</span></h2>
+      <p>
+        - 정보처리기사, TOEIC, TOEFL 점수 보유<br>
+        - 취미 : 야구 / 아이돌 / 게임
+      </p>
+    </section>
 
-    <div class="row">
-      <div class="when">2026.12 – 현재</div>
-      <div>
-        <h3>모바일 야구 기록 검색 서비스 Qrun</h3>
-        <p class="sub">(웹사이트 내 더보기란 참고)</p>
-        <a class="link" href="https://qrunkbo.com/">큐런KBO닷컴 바로가기 →</a>
+    <!-- ===== 학력 ===== -->
+    <section id="education">
+      <h2>학력 <span class="en-tag">Education</span></h2>
 
+      <div class="row">
+        <div class="when">2022.03 – 재학 중</div>
+        <div>
+          <h3>서울여자대학교<span class="en-sub">Seoul Women's University</span></h3>
+          <p class="sub">
+            정보보호학과 / 경제학과
+            <span class="en-sub">Information Security / Economics</span>
+          </p>
+        </div>
       </div>
-    </div>
-    
-    <div class="row">
-      <div class="when">2026.11 – 2026.12</div>
-      <div>
-        <h3>수협은행 리스크관리그룹 HOUSE VIEW</h3>
-        <p class="sub">경기 침체 확률 모델(Macrotracker)을 이용한 미국 경제 분석</p>
-       <!-- <a class="link" href="#">기사 보기 →</a> -->
-      </div>
-    </div>
 
-     <div class="row">
-      <div class="when">2026.09 - 현재</div>
-      <div>
-        <h3>학부연구생</h3>
-        <p class="sub">서울여자대학교 최은정 교수님 연구실</p>
+      <div class="row">
+        <div class="when">2019.03 – 2022.02</div>
+        <div>
+          <h3>현대고등학교 (서울)</h3>
+          <p class="sub"></p>
+        </div>
       </div>
-    </div>
+    </section>
+  </div>
 
-    <div class="row">
-      <div class="when">2026.09 - 2026.12</div>
-      <div>
-        <h3>수업보조조교(TA)</h3>
-        <p class="sub">AI윤리 교양 수업</p>
+  <!-- 오른쪽: 활동 내용 -->
+  <div class="content">
+    <section id="projects">
+      <h2>활동 <span class="en-tag">Activities &amp; Projects</span></h2>
+
+      <div class="row">
+        <div class="when">2026.12 – 현재</div>
+        <div>
+          <h3>모바일 야구 기록 검색 서비스 큐런<span class="en-sub">Qrun</span></h3>
+          <p class="sub">(웹사이트 내 더보기란 참고)</p>
+          <a class="link" href="https://qrunkbo.com/">큐런KBO닷컴(qrunkbo.com) 바로가기 →</a>
+        </div>
       </div>
-    </div>
 
-    <div class="row">
-      <div class="when">2026.03 – 현재</div>
-      <div>
-        <h3>PBL 프로젝트 : 터주</h3>
-        <p class="sub">청소년 생성형 AI 대화의 위험 표현 탐지와 개인정보 보호를 위한 한국어 특화 가드레일</p>
-       
-        <a class="link" href="https://pbl.swu.ac.kr/project/63">프로젝트 보기 →</a>
+      <div class="row">
+        <div class="when">2026.11 – 2026.12</div>
+        <div>
+          <h3>수협은행 리스크관리그룹 HOUSE VIEW</h3>
+          <p class="sub">경기 침체 확률 모델(Macrotracker)을 이용한 미국 경제 분석</p>
+          <!-- <a class="link" href="#">기사 보기 →</a> -->
+        </div>
       </div>
-    </div>
-    
-    <div class="row">
-      <div class="when">2024.07</div>
-      <div>
-        <h3>봉사활동 : 대학생 여름 농촌 활동</h3>
-        <p class="sub">인천광역시 강화군 자원봉사센터</p>
+
+      <div class="row">
+        <div class="when">2026.09 – 현재</div>
+        <div>
+          <h3>학부연구생</h3>
+          <p class="sub">서울여자대학교 최은정 교수님 연구실</p>
+        </div>
       </div>
-    </div>
-    
-    <div class="row">
-      <div class="when">2023.08</div>
-      <div>
-        <h3>KISA 민간SW개발보안 입문과정</h3>
+
+      <div class="row">
+        <div class="when">2026.09 – 2026.12</div>
+        <div>
+          <h3>수업보조조교(TA)</h3>
+          <p class="sub">AI윤리 교양 수업</p>
+        </div>
       </div>
-    </div>
 
-    <div class="row">
-      <div class="when">2022.03 - 2022.12</div>
-      <div>
-        <h3>정보보호학과 학생회 리플라이</h3>
-        <p class="sub">디자인국원</p>
+      <div class="row">
+        <div class="when">2026.03 – 현재</div>
+        <div>
+          <h3>PBL 프로젝트 : 터주</h3>
+          <p class="sub">청소년 생성형 AI 대화의 위험 표현 탐지와 개인정보 보호를 위한 한국어 특화 가드레일</p>
+          <a class="link" href="https://pbl.swu.ac.kr/project/63">프로젝트 보기 →</a>
+        </div>
       </div>
-    </div>
 
-    <div class="row">
-      <div class="when">2022.03 - 2022.07</div>
-      <div>
-        <h3>정보보호학과 소학회 SWING</h3>
-        <p class="sub">1학년 대표</p>
+      <div class="row">
+        <div class="when">2024.07</div>
+        <div>
+          <h3>봉사활동 : 대학생 여름 농촌 활동</h3>
+          <p class="sub">인천광역시 강화군 자원봉사센터</p>
+        </div>
       </div>
-    </div>
 
- 
-    </div>
+      <div class="row">
+        <div class="when">2023.08</div>
+        <div>
+          <h3>KISA 민간SW개발보안 입문과정</h3>
+        </div>
+      </div>
 
-   </section>
+      <div class="row">
+        <div class="when">2022.03 – 2022.12</div>
+        <div>
+          <h3>정보보호학과 학생회 리플라이</h3>
+          <p class="sub">디자인국원</p>
+        </div>
+      </div>
 
- 
+      <div class="row">
+        <div class="when">2022.03 – 2022.07</div>
+        <div>
+          <h3>정보보호학과 소학회 SWING</h3>
+          <p class="sub">1학년 대표</p>
+        </div>
+      </div>
+
+    </section>
+  </div>
 
 </main>
 
